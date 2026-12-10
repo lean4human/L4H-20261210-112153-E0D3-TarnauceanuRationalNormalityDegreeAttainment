@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\mathcal L(G)$ be its lattice of all subgroups",
+      "id": "all-subgroups",
+      "lean_fragment": "(Nat.card (Subgroup G) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathcal N(G)$ its lattice of all normal subgroups",
+      "id": "normal-subgroups",
+      "lean_fragment": "(Nat.card {H : Subgroup G // H.Normal} : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every rational number $x$ with $0<x\\le 1$",
+      "id": "rational-range",
+      "lean_fragment": "∀ x : ℚ, 0 < x → x ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a finite group $G$",
+      "id": "finite-group-witness",
+      "lean_fragment": "∃ (G : Type) (groupG : Group G) (_finiteG : Finite G),\n      letI : Group G := groupG",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{ndeg}(G)=\\frac{|\\mathcal N(G)|}{|\\mathcal L(G)|}.\n$$\n\nFor every rational number $x$ with $0<x\\le 1$, there exists a finite group $G$ such that $\\operatorname{ndeg}(G)=x$.",
+      "id": "exact-normality-degree",
+      "lean_fragment": "(Nat.card {H : Subgroup G // H.Normal} : ℚ) /\n        (Nat.card (Subgroup G) : ℚ) = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both counts include the trivial subgroup and $G$ itself. The group may depend on $x$, and its order is unrestricted.",
+      "id": "counts-and-dependence",
+      "lean_fragment": "∀ x : ℚ, 0 < x → x ≤ 1 →\n    ∃ (G : Type) (groupG : Group G) (_finiteG : Finite G),\n      letI : Group G := groupG\n      (Nat.card {H : Subgroup G // H.Normal} : ℚ) /\n        (Nat.card (Subgroup G) : ℚ) = x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca09f4f61e8b1f4c28034598b602ea4271e6b31e",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exact attainment assertion using rational division of two finite subgroup counts and a finite group witness for every eligible rational.",
+      "credit": "Marius Tărnăuceanu defined the invariant in §1 and posed Conjecture 4.1 in the 2017 journal edition. The exact attainment proof is credited to the contributors of the fixed TrureTuring theorem.",
+      "motivation": "The paper measures how often a subgroup of a finite group is normal. Its density result motivates the question of whether each positive rational degree is attained exactly.",
+      "statement": "For a finite group $G$, let $\\mathcal L(G)$ be its lattice of all subgroups and $\\mathcal N(G)$ its lattice of all normal subgroups. Define its normality degree by\n\n$$\n\\operatorname{ndeg}(G)=\\frac{|\\mathcal N(G)|}{|\\mathcal L(G)|}.\n$$\n\nFor every rational number $x$ with $0<x\\le 1$, there exists a finite group $G$ such that $\\operatorname{ndeg}(G)=x$.",
+      "title": "Tărnăuceanu’s rational normality-degree conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标以两个有限子群集合的基数在有理数域中的商表述正规度，并为每个满足范围条件的有理数要求一个有限群见证。",
+      "credit": "Marius Tărnăuceanu 在论文第 1 节定义了正规度，并在 2017 年期刊版提出猜想 4.1。精确实现的形式化证明归于固定 TrureTuring 定理的贡献者。",
+      "motivation": "论文用正规度衡量有限群的子群为正规子群的比例，并由正规度的稠密性提出区间内各个正有理数能否精确达到的问题。",
+      "statement": "设 $G$ 为有限群。记 $\\mathcal L(G)$ 为其所有子群组成的格，$\\mathcal N(G)$ 为其所有正规子群组成的格。定义 $G$ 的正规度为\n\n$$\n\\operatorname{ndeg}(G)=\\frac{|\\mathcal N(G)|}{|\\mathcal L(G)|}.\n$$\n\n对于任意满足 $0<x\\le 1$ 的有理数 $x$，存在有限群 $G$，使得 $\\operatorname{ndeg}(G)=x$。",
+      "title": "Tărnăuceanu 有限群正规度的有理数取值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112153-E0D3-TarnauceanuRationalNormalityDegreeAttainment",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded by strict positivity and one is included. A finite abelian group has degree one. The trivial subgroup and whole group are counted in both lattices.",
+    "correspondence": {
+      "conclusion": "The target puts the number of normal subgroups above the number of all subgroups and equates the quotient to x for the chosen group.",
+      "correspondence": "The subgroup types represent the two lattices element for element. Their cardinalities agree with the source, and the universal-to-existential binder order gives the same exact realization statement.",
+      "definitions": "The lattice of all subgroups becomes Subgroup G. The lattice of normal subgroups becomes the subtype of its elements H satisfying H.Normal. Nat.card counts each finite type and the ratio is evaluated in ℚ.",
+      "hypotheses": "The source restricts x to rational values with 0 < x ≤ 1 and allows any finite group as the witness. Lean makes the group structure and finite carrier explicit.",
+      "reviewer": "site-review-AHMlkUSYYpjOpGwA2Uoz3EwGKgnEpJweozPSMbrDJKA",
+      "scope": "The journal target comprises the full Conjecture 4.1. Corollary 4.4 is a sequence-limit result, the assertion printed as Corollary 4.5 specializes the degrees, and §5 poses further questions.",
+      "source_statement": "Journal Conjecture 4.1 in §4, printed page 125 (PDF page 11), asserts realization of each rational in (0,1] by one finite group. The defining quotient appears in §1, printed page 115 (PDF page 1)."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for groups, subgroups, finiteness, cardinality and rationals. The solution separately cites the fixed TrureTuring statement.",
+    "domains": "The requested values belong to ℚ and the carrier ranges over finite groups with their ambient group structures. Every finite abstract group can be represented by a finite type in Lean.",
+    "nonvacuity": "The interval contains one and positive proper fractions. The denominator has at least the trivial subgroup, and the numerator also contains it as a normal subgroup.",
+    "preparer": "site-publication-ca09f4f61e8b1f4c28034598b602ea4271e6b31e",
+    "reviewer": "site-review-AHMlkUSYYpjOpGwA2Uoz3EwGKgnEpJweozPSMbrDJKA",
+    "source_sha256": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa",
+    "target_digest": "059e7cbb0671b000a22aba8f99697d920238e0bbe7ff07e60299e1f405c0757e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marius Tărnăuceanu"
+    ],
+    "locator": "§4, Conjecture 4.1, printed p. 125 (PDF p. 11), immediately before §5.",
+    "path": "README.md",
+    "prior_credit": "Tărnăuceanu’s Corollary 4.4 proves approximation by a sequence of finite groups for every real number in the closed unit interval. The fixed TrureTuring theorem result proves the exact attainment assertion of Conjecture 4.1.",
+    "revision": "ca09f4f61e8b1f4c28034598b602ea4271e6b31e",
+    "sha256": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa"
+  },
+  "source_digest": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa",
+  "sources": {
+    "README.md": {
+      "sha256": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Tărnăuceanu's Conjecture 4.1 on the exact rational values of the normality degree. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℚ, 0 < x → x ≤ 1 →\n    ∃ (G : Type) (groupG : Group G) (_finiteG : Finite G),\n      letI : Group G := groupG\n      (Nat.card {H : Subgroup G // H.Normal} : ℚ) /\n        (Nat.card (Subgroup G) : ℚ) = x\n",
+    "state": "preparing",
+    "target_digest": "059e7cbb0671b000a22aba8f99697d920238e0bbe7ff07e60299e1f405c0757e"
+  },
+  "target_id": "proposition"
+}
