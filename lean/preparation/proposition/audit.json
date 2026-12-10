@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bottom subgroup and the whole group both belong to Subgroup G, and coincide for the trivial group.",
+      "clause": "all-subgroups",
+      "conclusion": "The cardinality of the full subgroup lattice occurs below the division sign in the normality degree.",
+      "definitions": "Subgroup G is the type of all subgroups of G, and Nat.card counts its elements before casting to ℚ.",
+      "dependencies": "This clause uses the Mathlib subgroup type, finite cardinality and the natural-to-rational cast.",
+      "hypotheses": "Group G supplies the operations and Finite G ensures that the type of subgroups of G is finite.",
+      "nonvacuity": "The bottom subgroup ensures that this denominator is positive for every group witness.",
+      "quantifiers": "The denominator is evaluated on the same existential group selected after the universal rational parameter.",
+      "scope_and_credit": "The denominator implements Tărnăuceanu’s definition in §1, printed page 115, PDF page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both bottom and top are normal subgroups, with a single subgroup counted when they coincide in the trivial group.",
+      "clause": "normal-subgroups",
+      "conclusion": "The natural cardinality of the normal-subgroup subtype is cast to ℚ and used as the numerator.",
+      "definitions": "The subtype {H : Subgroup G // H.Normal} has one element for each subgroup normal in the ambient group.",
+      "dependencies": "This clause uses Mathlib’s predicate Subgroup.Normal, a subtype and natural finite cardinality.",
+      "hypotheses": "The local Group G instance governs both the subgroup type and the predicate H.Normal, and finiteness comes from G.",
+      "nonvacuity": "Normality of the trivial subgroup supplies an element of the numerator subtype for every witness.",
+      "quantifiers": "The numerator is evaluated on the same selected finite group and ranges over each of its normal subgroups.",
+      "scope_and_credit": "The counted objects are the normal subgroups in the §1 definition on printed page 115, PDF page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value zero is outside the domain, and the value one remains inside the domain.",
+      "clause": "rational-range",
+      "conclusion": "Every rational satisfying the two bounds is required to have its own realizing finite group.",
+      "definitions": "The Lean type ℚ encodes the intersection of the paper’s interval with the rational numbers.",
+      "dependencies": "Only Mathlib’s rationals and their standard order are needed to express the parameter restriction.",
+      "hypotheses": "The arrow premises 0 < x and x ≤ 1 express the strict lower bound and inclusive upper bound in the source.",
+      "nonvacuity": "Both 1/2 and 1 satisfy the premises, giving interior and endpoint instances of the assertion.",
+      "quantifiers": "The leading binder ∀ x : ℚ quantifies universally and both premises precede the group existential.",
+      "scope_and_credit": "The parameter domain is stated in the journal Conjecture 4.1 in §4, printed page 125, PDF page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The carrier may be trivial, as allowed by the source, and the cyclic group of order two realizes the endpoint one.",
+      "clause": "finite-group-witness",
+      "conclusion": "The witness consists of one finite group at each eligible x, with its group instance used for both counts.",
+      "definitions": "Group G endows the carrier with group operations and Finite G expresses that its underlying set is finite.",
+      "dependencies": "Group, Finite and the local Group instance supply the witness data used by Mathlib’s subgroup type.",
+      "hypotheses": "Every finite abstract group has an isomorphic small representative, and the target allows carriers of every finite size.",
+      "nonvacuity": "Finite groups exist and the conclusion still requires their ratio to equal the selected x exactly.",
+      "quantifiers": "After x and its two bounds, the target existentially quantifies a carrier, a group structure and a proof of finiteness.",
+      "scope_and_credit": "The existential expresses the finite group in Tărnăuceanu’s Conjecture 4.1, printed page 125, PDF page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 1 the ratio is one precisely when every subgroup is normal, consistently with the paper’s §2.",
+      "clause": "exact-normality-degree",
+      "conclusion": "The right-hand side is x itself, so the assertion is exact attainment by a single finite group.",
+      "definitions": "The expression divides the rational cast of the normal-subgroup count by the rational cast of the all-subgroup count.",
+      "dependencies": "The target uses Mathlib to state the equality, and the fixed TrureTuring theorem supplies a separate proof citation.",
+      "hypotheses": "The two counts use the same finite group structure, and the positive denominator gives ordinary rational division.",
+      "nonvacuity": "The full subgroup lattice always has a bottom element, making the rational quotient a genuine subgroup proportion.",
+      "quantifiers": "For each eligible rational x the equality is asserted once on its existentially selected finite group.",
+      "scope_and_credit": "The ratio is Tărnăuceanu’s §1 definition and the exact equality is his Conjecture 4.1. Corollary 4.4 establishes limits of sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a trivial group bottom and top coincide and each count is one. The upper endpoint remains attainable.",
+      "clause": "counts-and-dependence",
+      "conclusion": "The displayed quotient is the proportion of all subgroups that are normal, evaluated at a witness for the given x.",
+      "definitions": "The complete subgroup type and its normal subtype count bottom and top as ordinary members of the respective lattices.",
+      "dependencies": "The order of Lean binders and the definitions in Mathlib express these conventions directly in the proposition.",
+      "hypotheses": "The only condition placed on the group witness besides its group structure and the equality is finiteness.",
+      "nonvacuity": "A denominator containing the bottom subgroup is positive, and the rational parameter interval contains one.",
+      "quantifiers": "The universal x binder precedes the existential finite group, so the chosen group can vary with x.",
+      "scope_and_credit": "These conventions spell out Tărnăuceanu’s subgroup lattices and the quantifier order of journal Conjecture 4.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3982949fc67cc5c1e46f22c6834e2d6bb7cf6a7b71d4a4afee81e69d48f748c",
+  "repository": "lean4human/L4H-20261210-112153-E0D3-TarnauceanuRationalNormalityDegreeAttainment",
+  "reviewer_operation": "site-review-AHMlkUSYYpjOpGwA2Uoz3EwGKgnEpJweozPSMbrDJKA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete journal Conjecture 4.1 is the last displayed assertion of §4 on printed page 125, PDF page 11. The six anchored rows cover the §1 definition of both subgroup counts, the rational interval, the finite group witness, the exact equality, and the counting conventions and quantifier dependence recorded in the frozen manuscript. The immediately preceding consecutive-fraction conjecture is a specialization. Corollary 4.4 gives sequence limits, and the structural and further questions in §5 have their own source locations.",
+  "source_digest": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa",
+  "target_id": "proposition"
+}
