@@ -24,6 +24,30 @@
           "value": "猜想要求单位区间内的每个正有理数都能由某一个有限群的正规度精确实现。原文的稠密性结果给出了由有限群序列逼近的结论。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded by strict positivity and one is included. A finite abelian group has degree one. The trivial subgroup and whole group are counted in both lattices.",
+        "correspondence": {
+          "conclusion": "The target puts the number of normal subgroups above the number of all subgroups and equates the quotient to x for the chosen group.",
+          "correspondence": "The subgroup types represent the two lattices element for element. Their cardinalities agree with the source, and the universal-to-existential binder order gives the same exact realization statement.",
+          "definitions": "The lattice of all subgroups becomes Subgroup G. The lattice of normal subgroups becomes the subtype of its elements H satisfying H.Normal. Nat.card counts each finite type and the ratio is evaluated in ℚ.",
+          "hypotheses": "The source restricts x to rational values with 0 < x ≤ 1 and allows any finite group as the witness. Lean makes the group structure and finite carrier explicit.",
+          "reviewer": "site-review-AHMlkUSYYpjOpGwA2Uoz3EwGKgnEpJweozPSMbrDJKA",
+          "scope": "The journal target comprises the full Conjecture 4.1. Corollary 4.4 is a sequence-limit result, the assertion printed as Corollary 4.5 specializes the degrees, and §5 poses further questions.",
+          "source_statement": "Journal Conjecture 4.1 in §4, printed page 125 (PDF page 11), asserts realization of each rational in (0,1] by one finite group. The defining quotient appears in §1, printed page 115 (PDF page 1)."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for groups, subgroups, finiteness, cardinality and rationals. The solution separately cites the fixed TrureTuring statement.",
+        "domains": "The requested values belong to ℚ and the carrier ranges over finite groups with their ambient group structures. Every finite abstract group can be represented by a finite type in Lean.",
+        "evidence": {
+          "audit_sha256": "a34425ba7c22da86874ab413192c2d24288c41a796cdc5723f5bee9aaf04b221",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3982949fc67cc5c1e46f22c6834e2d6bb7cf6a7b71d4a4afee81e69d48f748c"
+        },
+        "nonvacuity": "The interval contains one and positive proper fractions. The denominator has at least the trivial subgroup, and the numerator also contains it as a normal subgroup.",
+        "preparer": "site-publication-ca09f4f61e8b1f4c28034598b602ea4271e6b31e",
+        "reviewer": "site-review-AHMlkUSYYpjOpGwA2Uoz3EwGKgnEpJweozPSMbrDJKA",
+        "source_sha256": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa",
+        "target_digest": "059e7cbb0671b000a22aba8f99697d920238e0bbe7ff07e60299e1f405c0757e"
+      },
       "source": {
         "authors": [
           "Marius Tărnăuceanu"
@@ -34,7 +58,7 @@
         "revision": "ca09f4f61e8b1f4c28034598b602ea4271e6b31e",
         "sha256": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "059e7cbb0671b000a22aba8f99697d920238e0bbe7ff07e60299e1f405c0757e"
     }
   }
