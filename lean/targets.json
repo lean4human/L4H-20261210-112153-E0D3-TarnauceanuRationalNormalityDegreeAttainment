@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112153-E0D3-TarnauceanuRationalNormalityDegreeAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite group $G$, let $\\mathcal L(G)$ be its lattice of all subgroups and $\\mathcal N(G)$ its lattice of all normal subgroups. Define its normality degree by\n\n$$\n\\operatorname{ndeg}(G)=\\frac{|\\mathcal N(G)|}{|\\mathcal L(G)|}.\n$$\n\nFor every rational number $x$ with $0<x\\le 1$, there exists a finite group $G$ such that $\\operatorname{ndeg}(G)=x$.",
+          "title": "Tărnăuceanu’s rational normality-degree conjecture",
+          "value": "The conjecture asks for a single finite group realizing each positive rational in the unit interval as its normality degree. Density establishes approximation by a sequence of groups."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群。记 $\\mathcal L(G)$ 为其所有子群组成的格，$\\mathcal N(G)$ 为其所有正规子群组成的格。定义 $G$ 的正规度为\n\n$$\n\\operatorname{ndeg}(G)=\\frac{|\\mathcal N(G)|}{|\\mathcal L(G)|}.\n$$\n\n对于任意满足 $0<x\\le 1$ 的有理数 $x$，存在有限群 $G$，使得 $\\operatorname{ndeg}(G)=x$。",
+          "title": "Tărnăuceanu 有限群正规度的有理数取值猜想",
+          "value": "猜想要求单位区间内的每个正有理数都能由某一个有限群的正规度精确实现。原文的稠密性结果给出了由有限群序列逼近的结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marius Tărnăuceanu"
+        ],
+        "locator": "§4, Conjecture 4.1, printed p. 125 (PDF p. 11), immediately before §5.",
+        "path": "README.md",
+        "prior_credit": "Tărnăuceanu’s Corollary 4.4 proves approximation by a sequence of finite groups for every real number in the closed unit interval. The fixed TrureTuring theorem result proves the exact attainment assertion of Conjecture 4.1.",
+        "revision": "ca09f4f61e8b1f4c28034598b602ea4271e6b31e",
+        "sha256": "5884ec8407efc0983c4bcd547f6fec88290523ae972ccee3dbd3dadc6c9989aa"
+      },
+      "state": "preparing",
+      "target_digest": "059e7cbb0671b000a22aba8f99697d920238e0bbe7ff07e60299e1f405c0757e"
+    }
+  }
 }
